@@ -1,0 +1,7 @@
+app_name: task-management-api
+app_port: 8081
+app_user: moira
+app_directory: /opt/task-management-api
+app_jar: task-management-api-0.0.1-SNAPSHOT.jar
+java_package: openjdk-21-jdk
+# defaults file for task_management_api

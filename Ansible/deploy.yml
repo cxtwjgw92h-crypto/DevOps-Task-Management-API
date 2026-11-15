@@ -1,0 +1,8 @@
+---
+- name: Deploy Task Management API
+  hosts: local
+  become: yes
+
+  roles:
+    - task_management_api
+

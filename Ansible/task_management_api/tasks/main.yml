@@ -1,0 +1,33 @@
+---
+- name: Install Java
+  apt:
+    name: "{{ java_package }}"
+    state: present
+    update_cache: yes
+
+- name: Create application directory
+  file:
+    path: "{{ app_directory }}"
+    state: directory
+    owner: "{{ app_user }}"
+    mode: '0755'
+
+- name: Copy application JAR
+  copy:
+    src: "{{ app_jar }}"
+    dest: "{{ app_directory }}/{{ app_jar }}"
+    owner: "{{ app_user }}"
+    mode: '0644'
+
+- name: Create systemd service
+  template:
+    src: task-management-api.service.j2
+    dest: /etc/systemd/system/{{ app_name }}.service
+  notify: Restart Task Management API
+
+- name: Enable and start application
+  systemd:
+    name: "{{ app_name }}"
+    enabled: yes
+    state: started
+    daemon_reload: yes

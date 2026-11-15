@@ -1,0 +1,6 @@
+---
+- name: Restart Task Management API
+  systemd:
+    name: "{{ app_name }}"
+    state: restarted
+    daemon_reload: yes
